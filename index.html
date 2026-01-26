@@ -359,6 +359,92 @@
     <section class="card">
       <h2>Price + Net Clarity + Pivots</h2>
 
+      <section class="card" id="calcCard">
+  <h2>Live Calculator (Auto)</h2>
+
+  <div class="grid four">
+    <label class="field">
+      <span>ARV</span>
+      <input id="calcArv" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Purchase Price (contract)</span>
+      <input id="calcPurchase" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Repairs</span>
+      <input id="calcRepairs" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Closing cost rate</span>
+      <input id="calcCloseRate" type="number" min="0" step="0.01" value="0.10" />
+    </label>
+  </div>
+
+  <div class="grid four">
+    <label class="field">
+      <span>Holding months</span>
+      <input id="calcHoldMonths" type="number" min="0" step="1" value="6" />
+    </label>
+
+    <label class="field">
+      <span>Monthly carrying (PITI+HOA+utils)</span>
+      <input id="calcMonthlyCarry" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Liens total</span>
+      <input id="calcLiens" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Arrears / behind</span>
+      <input id="calcArrears" type="number" min="0" step="1" placeholder="0" />
+    </label>
+  </div>
+
+  <div class="grid three">
+    <label class="field">
+      <span>Mortgage payoff</span>
+      <input id="calcPayoff" type="number" min="0" step="1" placeholder="0" />
+    </label>
+
+    <label class="field">
+      <span>Seller-paid closing/credits</span>
+      <input id="calcSellerCredits" type="number" min="0" step="1" value="0" />
+    </label>
+
+    <label class="field">
+      <span>Cash to seller at closing (optional override)</span>
+      <input id="calcCashToSellerOverride" type="number" min="0" step="1" placeholder="leave blank" />
+    </label>
+  </div>
+
+  <div class="branch" id="calcOutputs">
+    <h3>Auto Results</h3>
+    <div class="grid two">
+      <div class="script-box">
+        <p><strong>Closing costs (auto):</strong> <span id="outClosing">$0</span></p>
+        <p><strong>Holding costs (auto):</strong> <span id="outHolding">$0</span></p>
+        <p><strong>Total cost load:</strong> <span id="outCostLoad">$0</span></p>
+        <p><strong>All-in basis:</strong> <span id="outAllIn">$0</span></p>
+      </div>
+
+      <div class="script-box">
+        <p><strong>Seller walkaway at closing (net):</strong> <span id="outWalkaway">$0</span></p>
+        <p class="muted" style="margin-top:8px;">
+          Walkaway = Purchase − Payoff − Arrears − Liens − Seller credits
+        </p>
+      </div>
+    </div>
+
+    <div class="script-box" id="outTalkingPoints"></div>
+  </div>
+</section>
+
       <div class="grid three">
         <label class="field">
           <span>Seller asking / target price</span>

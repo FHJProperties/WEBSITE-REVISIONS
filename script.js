@@ -441,6 +441,120 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
+
+    // ----------------------------
+// Live Calculator (Auto)
+// ----------------------------
+function fmtMoney(x) {
+  const n = Number(x || 0);
+  return n.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+}
+function nval(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const v = el.value;
+  if (v === "" || v == null) return 0;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+function sval(id) {
+  return (document.getElementById(id)?.value || "").toString().trim();
+}
+
+function updateLiveCalculator() {
+  // Inputs
+  const arv = nval("calcArv");
+  const purchase = nval("calcPurchase");
+  const repairs = nval("calcRepairs");
+  const closeRate = nval("calcCloseRate") || 0.10;
+
+  const holdMonths = nval("calcHoldMonths") || 6;
+  const monthlyCarry = nval("calcMonthlyCarry");
+
+  const liens = nval("calcLiens");
+  const arrears = nval("calcArrears");
+  const payoff = nval("calcPayoff");
+  const sellerCredits = nval("calcSellerCredits");
+
+  // Formulas
+  const closingCosts = (arv + purchase + repairs) * closeRate;
+  const holdingCosts = monthlyCarry * holdMonths;
+
+  const costLoad = repairs + closingCosts + holdingCosts + liens + arrears;
+  const allIn = purchase + costLoad;
+
+  // Seller walkaway (net)
+  // Default: Purchase − Payoff − Arrears − Liens − Seller credits
+  let walkaway = purchase - payoff - arrears - liens - sellerCredits;
+
+  // Optional override if you want to directly type cash-to-seller
+  const cashOverrideRaw = sval("calcCashToSellerOverride");
+  if (cashOverrideRaw !== "") {
+    const override = Number(cashOverrideRaw);
+    if (Number.isFinite(override)) walkaway = override;
+  }
+
+  // Outputs
+  const setOut = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = fmtMoney(val);
+  };
+  setOut("outClosing", closingCosts);
+  setOut("outHolding", holdingCosts);
+  setOut("outCostLoad", costLoad);
+  setOut("outAllIn", allIn);
+  setOut("outWalkaway", walkaway);
+
+  // Talking points (seller-friendly)
+  const tp = document.getElementById("outTalkingPoints");
+  if (tp) {
+    tp.innerHTML = `
+      <p><strong>Seller-friendly explanation:</strong> “To keep this clean, we look at the price <em>and</em> the costs to take it over responsibly—
+      repairs, holding time, closing/title, and anything that must be cleared like liens or arrears.”</p>
+      <p><strong>Quick summary:</strong> “At ${fmtMoney(purchase)}, with cost load around ${fmtMoney(costLoad)},
+      the structure determines what you receive now versus later. Based on what we have here, the estimated walkaway at closing is about <strong>${fmtMoney(walkaway)}</strong>.”</p>
+    `;
+  }
+}
+
+function bindLiveCalculator() {
+  const ids = [
+    "calcArv","calcPurchase","calcRepairs","calcCloseRate",
+    "calcHoldMonths","calcMonthlyCarry","calcLiens","calcArrears",
+    "calcPayoff","calcSellerCredits","calcCashToSellerOverride"
+  ];
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", updateLiveCalculator);
+    el.addEventListener("change", updateLiveCalculator);
+  });
+
+  // Optional: auto-pull values from your existing fields if they exist
+  // (keeps you from entering the same number twice)
+  const syncPairs = [
+    ["piti","calcMonthlyCarry"],
+    ["repairs","calcRepairs"],
+    ["lienAmount","calcLiens"],
+    ["arrears","calcArrears"],
+    ["payoff","calcPayoff"],
+    ["sellerPrice","calcPurchase"] // if you use sellerPrice as your working purchase number
+  ];
+  syncPairs.forEach(([from, to]) => {
+    const f = document.getElementById(from);
+    const t = document.getElementById(to);
+    if (!f || !t) return;
+    f.addEventListener("input", () => { t.value = f.value; updateLiveCalculator(); });
+    f.addEventListener("change", () => { t.value = f.value; updateLiveCalculator(); });
+  });
+}
     boot();
+  }
+      newFunction();
+
+
+  function newFunction() {
+    bindLiveCalculator();
+    updateLiveCalculator();
   }
 })();
