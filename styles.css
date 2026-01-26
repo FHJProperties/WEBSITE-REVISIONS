@@ -120,6 +120,7 @@ input:focus, select:focus, textarea:focus{
   color: var(--muted);
 }
 .script-box strong{ color: #dbe8ff; }
+.script-box p{ margin: 8px 0; }
 
 .pill{
   display:inline-block;
@@ -128,7 +129,15 @@ input:focus, select:focus, textarea:focus{
   border: 1px solid rgba(90,162,255,.35);
   background: rgba(90,162,255,.10);
   color: #dbe8ff;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .footer{ padding: 8px 2px; }
+
+@media print{
+  .topbar-right{ display:none !important; }
+  body{ background:#fff; color:#000; }
+  .card{ box-shadow:none; background:#fff; border:1px solid #ccc; }
+  .script-box{ background:#fff; color:#000; border:1px solid #ddd; }
+  .muted{ color:#333; }
+}

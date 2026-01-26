@@ -1,5 +1,3 @@
-<!-- DEPLOY BUMP 1 -->
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,7 +11,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <h1>Triage Call Sheet</h1>
-      <p class="muted">Dropdowns + If/Then branching + fillable fields</p>
+      <p class="muted">Absentee landlord flow • pivots • negotiation • structure • net clarity</p>
     </div>
     <div class="topbar-right">
       <button class="btn" id="btnPrint" type="button">Print / Save PDF</button>
@@ -22,9 +20,10 @@
   </header>
 
   <main class="wrap">
+
     <section class="card">
       <div class="banner">
-        <strong>Internal Use Only:</strong> Not legal advice. Confirm all terms with title/attorney.
+        <strong>Internal Use Only:</strong> Not legal advice. Confirm terms with title/attorney. Document everything.
       </div>
 
       <div class="grid two">
@@ -75,38 +74,34 @@
     </section>
 
     <section class="card">
-      <h2>Call Script (Auto-Fills)</h2>
+      <h2>Call Script (Absentee Landlord)</h2>
 
       <div class="script-box">
-  <p><strong>Opening:</strong></p>
-  <p>
-    “Hi <span class="pill" data-bind="sellerName">[seller]</span>, this is Joanne with JCRMA Holdings.
-    I know you’re probably busy—did I catch you at an okay time?
-    I’m calling about your property at <span class="pill" data-bind="propertyAddress">[address]</span>.
-    Would you consider selling it, if we could make the process simple?”
-  </p>
+        <p><strong>Warm opener:</strong></p>
+        <p>
+          “Hi <span class="pill" data-bind="sellerName">[seller]</span>, this is Joanne with <strong>JCRMA Holdings</strong>.
+          I know you’re probably busy—did I catch you at an okay time?
+          I’m calling about your property at <span class="pill" data-bind="propertyAddress">[address]</span>.
+          Would you consider selling it, if we could keep the process simple?”
+        </p>
 
-  <p><strong>If “Maybe / Depends”:</strong></p>
-  <p>
-    “Totally fair. To see if it’s even worth your time, can I ask three quick questions?”
-  </p>
+        <p><strong>If “maybe / depends”:</strong></p>
+        <p>“Totally fair. To see if it’s even worth your time, can I ask three quick questions?”</p>
 
-  <p><strong>3 quick questions:</strong></p>
-  <p>
-    “Is it tenant-occupied or vacant?”<br />
-    “If you did sell, are you thinking ASAP or more like 30–90 days?”<br />
-    “Is it running smoothly—or are there any repairs, tenant issues, or payment headaches you’d rather not deal with?”
-  </p>
+        <p><strong>3 quick questions:</strong></p>
+        <p>
+          1) “Is it tenant-occupied or vacant?”<br/>
+          2) “If you did sell, are you thinking ASAP or more like 30–90 days?”<br/>
+          3) “Is it running smoothly—or are there repairs, tenant issues, or payment headaches you’d rather not deal with?”
+        </p>
 
-  <p><strong>If asked: “How did you get my number?”</strong></p>
-  <p>
-    “We do standard property research and reach out directly to owners. If this isn’t a fit, I’m happy to take you off my list.”
-  </p>
-</div>
+        <p><strong>If asked: “How did you get my number?”</strong></p>
+        <p>“We do standard property/owner research and reach out directly. If this isn’t a fit, I’m happy to take you off my list.”</p>
+      </div>
 
       <div class="grid two">
         <label class="field">
-          <span>Permission to ask questions?</span>
+          <span>Permission to continue?</span>
           <select id="permissionOk">
             <option value="">Select…</option>
             <option value="yes">Yes</option>
@@ -122,7 +117,7 @@
     </section>
 
     <section class="card">
-      <h2>Property Snapshot</h2>
+      <h2>Quick Qualify</h2>
 
       <label class="field">
         <span>Seller story (why now / motivation)</span>
@@ -167,7 +162,7 @@
 
       <div class="branch" id="tenantBranch" hidden>
         <h3>Tenant Details</h3>
-        <div class="grid three">
+        <div class="grid four">
           <label class="field">
             <span>Monthly rent</span>
             <input id="rent" type="number" min="0" step="1" placeholder="0" />
@@ -177,6 +172,15 @@
             <input id="leaseEnd" type="date" />
           </label>
           <label class="field">
+            <span>Tenant paying on time?</span>
+            <select id="tenantPay">
+              <option value="">Select…</option>
+              <option>Yes</option>
+              <option>Sometimes late</option>
+              <option>No / non-payment</option>
+            </select>
+          </label>
+          <label class="field">
             <span>Tenant issues?</span>
             <select id="tenantIssues">
               <option value="">Select…</option>
@@ -184,6 +188,7 @@
               <option>Late payments</option>
               <option>Non-payment</option>
               <option>Damage / wear</option>
+              <option>Eviction risk</option>
               <option>Other</option>
             </select>
           </label>
@@ -196,7 +201,45 @@
     </section>
 
     <section class="card">
-      <h2>Mortgage + Liens (Branching)</h2>
+      <h2>Condition + Costs (for “why the number”)</h2>
+
+      <div class="grid four">
+        <label class="field">
+          <span>Condition (seller view)</span>
+          <select id="condition">
+            <option value="">Select…</option>
+            <option>Turn-key</option>
+            <option>Cosmetic updates</option>
+            <option>Needs work</option>
+            <option>Major repairs</option>
+            <option>Unknown</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Repairs estimate (internal)</span>
+          <input id="repairs" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Closing/Title/Fees (internal)</span>
+          <input id="closingCosts" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Holding/Risk buffer (internal)</span>
+          <input id="holdBuffer" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Big ticket notes (roof/HVAC/foundation/etc.)</span>
+        <textarea id="bigTicketNotes" rows="2"></textarea>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Mortgage + Liens</h2>
 
       <div class="grid two">
         <label class="field">
@@ -222,7 +265,7 @@
 
       <div class="branch" id="mortgageBranch" hidden>
         <h3>Mortgage Details</h3>
-        <div class="grid three">
+        <div class="grid four">
           <label class="field">
             <span>Lender / servicer</span>
             <input id="lender" type="text" autocomplete="off" />
@@ -235,7 +278,12 @@
             <span>Monthly PITI</span>
             <input id="piti" type="number" min="0" step="1" placeholder="0" />
           </label>
+          <label class="field">
+            <span>Behind amount (arrears)</span>
+            <input id="arrears" type="number" min="0" step="1" placeholder="0" />
+          </label>
         </div>
+
         <div class="grid three">
           <label class="field">
             <span>Loan type</span>
@@ -255,6 +303,7 @@
             <input id="term" type="text" placeholder="e.g., matures 2035" autocomplete="off" />
           </label>
         </div>
+
         <label class="field">
           <span>Can seller send latest statement?</span>
           <select id="canSendStatement">
@@ -287,118 +336,151 @@
             <input id="lienAmount" type="number" min="0" step="1" placeholder="0" />
           </label>
           <label class="field">
-            <span>Behind on payments?</span>
-            <select id="behind">
+            <span>Must be paid at closing?</span>
+            <select id="lienMustPay">
               <option value="">Select…</option>
-              <option>No</option>
               <option>Yes</option>
+              <option>No / negotiable</option>
               <option>Unsure</option>
             </select>
           </label>
           <label class="field">
-            <span>Behind amount (est.)</span>
-            <input id="behindAmount" type="number" min="0" step="1" placeholder="0" />
+            <span>Notes</span>
+            <input id="lienNotesShort" type="text" placeholder="Anything important" autocomplete="off" />
           </label>
         </div>
         <label class="field">
-          <span>Notes</span>
+          <span>Notes (details)</span>
           <textarea id="lienNotes" rows="2"></textarea>
         </label>
       </div>
     </section>
+
     <section class="card">
-      <h2>Negotiation + Structure (If/Then)</h2>
+      <h2>Price + Net Clarity + Pivots</h2>
 
       <div class="grid three">
         <label class="field">
-          <span>Internal as-is cap (your number)</span>
+          <span>Seller asking / target price</span>
+          <input id="sellerPrice" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Your internal cap (max works)</span>
           <input id="cap" type="number" min="0" step="1" placeholder="0" />
         </label>
 
         <label class="field">
-          <span>Seller accepts cap?</span>
+          <span>Seller reaction to cap</span>
           <select id="capAccept">
             <option value="">Select…</option>
             <option value="yes">Yes</option>
-            <option value="no">No</option>
-            <option value="maybe">Maybe</option>
+            <option value="no">No (“too low”)</option>
+            <option value="maybe">Maybe / needs more</option>
           </select>
         </label>
+      </div>
 
+      <div class="grid two">
         <label class="field">
-          <span>Negotiation script (dropdown)</span>
-          <select id="negotiationScript">
+          <span>Primary objection (dropdown)</span>
+          <select id="objection">
             <option value="none">Select…</option>
-            <option value="cap_low">“That’s too low.”</option>
-            <option value="needs_cash">“I need cash at closing.”</option>
-            <option value="subto_fear">“I don’t want you taking over my loan.”</option>
-            <option value="just_offer">“Just make me an offer.”</option>
-            <option value="some_now_some_later">“Some now / some later” (structure)</option>
+            <option value="too_low">That’s too low</option>
+            <option value="need_cash">I need cash at closing</option>
+            <option value="just_offer">Just make me an offer</option>
+            <option value="subto_fear">I don’t want you taking over my loan</option>
+            <option value="agent">I’m using an agent / listed</option>
+            <option value="tenant_problem">Tenant problem / I’m done with tenants</option>
+            <option value="think">Let me think / talk to spouse</option>
           </select>
         </label>
-      </div>
-
-      <div class="branch" id="negotiationScriptBranch" hidden>
-        <h3>Negotiation Script (Auto)</h3>
-        <div class="script-box" id="negotiationScriptText"></div>
-      </div>
-
-      <div class="branch" id="structurePivotBranch" hidden>
-        <h3>Structure Pivot</h3>
 
         <label class="field">
-          <span>If price is too high: open to “some now / some later” (structured)?</span>
-          <select id="openToStructure">
-            <option value="">Select…</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
+          <span>Structure to propose</span>
+          <select id="structureChoice">
+            <option value="none">Select…</option>
+            <option value="cash_like">Cash-like (clean close)</option>
+            <option value="some_now_later">Some now / some later</option>
+            <option value="subject_to">Subject-To (we make payments)</option>
+            <option value="seller_finance">Seller finance (payments to seller)</option>
           </select>
         </label>
+      </div>
 
-        <div class="branch" id="subjectToBranch" hidden>
-          <h3>Subject-To Terms (Fill-In)</h3>
+      <div class="branch" id="netSummaryBranch" hidden>
+        <h3>Net Summary (Auto)</h3>
+        <div class="script-box" id="netSummary"></div>
+      </div>
 
-          <div class="grid three">
-            <label class="field">
-              <span>Monthly PITI (payment we make)</span>
-              <input id="subtoPiti" type="number" min="0" step="1" placeholder="0" />
-            </label>
+      <div class="branch" id="pivotBranch" hidden>
+        <h3>Pivot Script (Auto)</h3>
+        <div class="script-box" id="pivotScript"></div>
+      </div>
 
-            <label class="field">
-              <span>Balloon payoff in months</span>
-              <select id="balloonMonths">
-                <option value="36">36 (3 years)</option>
-                <option value="60" selected>60 (5 years)</option>
-                <option value="72">72 (6 years)</option>
-              </select>
-            </label>
+      <div class="branch" id="structureBranch" hidden>
+        <h3>Structure Talking Points + Terms</h3>
 
-            <label class="field">
-              <span>Balloon payoff date</span>
-              <input id="balloonDate" type="date" />
-            </label>
-          </div>
-
+        <div class="grid four">
           <label class="field">
-            <span>Seller protection (editable)</span>
-            <textarea id="sellerProtection" rows="2">Title company closing + 3rd-party payment servicing + documented records.</textarea>
+            <span>Cash now (if any)</span>
+            <input id="cashNow" type="number" min="0" step="1" placeholder="0" />
           </label>
 
           <label class="field">
-            <span>Close question result</span>
-            <select id="closeResult">
+            <span>Paid later (balloon)</span>
+            <input id="cashLater" type="number" min="0" step="1" placeholder="0" />
+          </label>
+
+          <label class="field">
+            <span>Balloon months</span>
+            <select id="balloonMonths">
+              <option value="24">24</option>
+              <option value="36">36</option>
+              <option value="60" selected>60</option>
+              <option value="72">72</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Balloon payoff date</span>
+            <input id="balloonDate" type="date" />
+          </label>
+        </div>
+
+        <div class="grid three">
+          <label class="field">
+            <span>Seller-finance interest (if used)</span>
+            <input id="sfRate" type="text" placeholder="e.g., 6%" autocomplete="off" />
+          </label>
+
+          <label class="field">
+            <span>Seller-finance payment (if used)</span>
+            <input id="sfPayment" type="number" min="0" step="1" placeholder="0" />
+          </label>
+
+          <label class="field">
+            <span>Payment servicing?</span>
+            <select id="servicing">
               <option value="">Select…</option>
-              <option>Yes — move forward</option>
-              <option>Not yet — needs spouse/partner</option>
-              <option>No — not comfortable</option>
+              <option>Yes (3rd party)</option>
+              <option>No (not preferred)</option>
             </select>
           </label>
         </div>
+
+        <label class="field">
+          <span>Seller protection language (editable)</span>
+          <textarea id="sellerProtection" rows="2">Title company closing + clear written terms + third-party payment servicing + documented records.</textarea>
+        </label>
+
+        <div class="script-box" id="structureScript"></div>
       </div>
     </section>
 
     <section class="card">
       <h2>Next Steps</h2>
+
       <div class="grid two">
         <label class="field">
           <span>Walkthrough scheduled?</span>
@@ -409,9 +491,34 @@
             <option>Not scheduled</option>
           </select>
         </label>
+
         <label class="field">
           <span>Walkthrough notes</span>
           <input id="walkthroughNotes" type="text" placeholder="Date/time, access, lockbox, etc." autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Documents requested</span>
+          <select id="docsRequested">
+            <option value="">Select…</option>
+            <option>Mortgage statement</option>
+            <option>Lease / rent roll</option>
+            <option>Tax/HOA/utility balances</option>
+            <option>All of the above</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Decision status</span>
+          <select id="decision">
+            <option value="">Select…</option>
+            <option>Ready to move forward</option>
+            <option>Needs time / spouse</option>
+            <option>Not interested</option>
+            <option>Follow-up required</option>
+          </select>
         </label>
       </div>
 
@@ -422,11 +529,11 @@
     </section>
 
     <footer class="footer muted">
-      File: triage callsheet (local HTML project)
+      File: triage callsheet • autosave enabled
     </footer>
   </main>
 
-  <script defer src="script.js?v=1"></script>
-
+  <!-- cache-bust for GitHub Pages -->
+  <script defer src="script.js?v=3"></script>
 </body>
 </html>
