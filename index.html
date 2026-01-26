@@ -304,6 +304,96 @@
         </label>
       </div>
     </section>
+    <section class="card">
+      <h2>Negotiation + Structure (If/Then)</h2>
+
+      <div class="grid three">
+        <label class="field">
+          <span>Internal as-is cap (your number)</span>
+          <input id="cap" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Seller accepts cap?</span>
+          <select id="capAccept">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="maybe">Maybe</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Negotiation script (dropdown)</span>
+          <select id="negotiationScript">
+            <option value="none">Select…</option>
+            <option value="cap_low">“That’s too low.”</option>
+            <option value="needs_cash">“I need cash at closing.”</option>
+            <option value="subto_fear">“I don’t want you taking over my loan.”</option>
+            <option value="just_offer">“Just make me an offer.”</option>
+            <option value="some_now_some_later">“Some now / some later” (structure)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="branch" id="negotiationScriptBranch" hidden>
+        <h3>Negotiation Script (Auto)</h3>
+        <div class="script-box" id="negotiationScriptText"></div>
+      </div>
+
+      <div class="branch" id="structurePivotBranch" hidden>
+        <h3>Structure Pivot</h3>
+
+        <label class="field">
+          <span>If price is too high: open to “some now / some later” (structured)?</span>
+          <select id="openToStructure">
+            <option value="">Select…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+
+        <div class="branch" id="subjectToBranch" hidden>
+          <h3>Subject-To Terms (Fill-In)</h3>
+
+          <div class="grid three">
+            <label class="field">
+              <span>Monthly PITI (payment we make)</span>
+              <input id="subtoPiti" type="number" min="0" step="1" placeholder="0" />
+            </label>
+
+            <label class="field">
+              <span>Balloon payoff in months</span>
+              <select id="balloonMonths">
+                <option value="36">36 (3 years)</option>
+                <option value="60" selected>60 (5 years)</option>
+                <option value="72">72 (6 years)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Balloon payoff date</span>
+              <input id="balloonDate" type="date" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Seller protection (editable)</span>
+            <textarea id="sellerProtection" rows="2">Title company closing + 3rd-party payment servicing + documented records.</textarea>
+          </label>
+
+          <label class="field">
+            <span>Close question result</span>
+            <select id="closeResult">
+              <option value="">Select…</option>
+              <option>Yes — move forward</option>
+              <option>Not yet — needs spouse/partner</option>
+              <option>No — not comfortable</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
 
     <section class="card">
       <h2>Next Steps</h2>
