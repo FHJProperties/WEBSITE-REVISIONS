@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Triage Callsheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="errorBanner" class="error-banner" hidden></div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-title">Triage Callsheet</div>
+        <div class="brand-sub">Live call script + auto math</div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" id="btnClear">Clear</button>
+        <button class="btn primary" id="btnCopySummary">Copy Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SELLER INFO -->
+    <section class="card">
+      <h2>Seller + Property</h2>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Seller name</span>
+          <input id="sellerName" type="text" placeholder="e.g., Mr. Smith" />
+        </label>
+
+        <label class="field">
+          <span>Property address</span>
+          <input id="propertyAddress" type="text" placeholder="e.g., 123 Main St, City, ST" />
+        </label>
+      </div>
+
+      <div class="script-box" id="introScript"></div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="card">
+      <h2>Price + Net Clarity (Auto)</h2>
+
+      <div class="grid two">
+        <label class="field">
+          <span>ARV</span>
+          <input id="arv" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Offer / Contract price</span>
+          <input id="price" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Repairs</span>
+          <input id="repairs" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Closing cost rate</span>
+          <input id="closeRate" type="number" min="0" step="0.01" value="0.10" />
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Monthly Carrying</h3>
+      <div class="grid two">
+        <label class="field">
+          <span>Monthly Principal &amp; Interest (P&amp;I)</span>
+          <input id="mPI" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Monthly Taxes</span>
+          <input id="mTaxes" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Monthly Insurance</span>
+          <input id="mIns" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>HOA / Utilities (optional)</span>
+          <input id="mOther" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Holding months</span>
+          <input id="holdMonths" type="number" min="0" step="1" value="6" />
+        </label>
+
+        <label class="field">
+          <span>Liens total</span>
+          <input id="liens" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Arrears / behind</span>
+          <input id="arrears" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Mortgage payoff / balance (if known)</span>
+          <input id="payoff" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Seller paid credits (if any)</span>
+          <input id="sellerCredits" type="number" min="0" step="1" value="0" />
+        </label>
+
+        <label class="field">
+          <span>Cash to seller at closing (override)</span>
+          <input id="cashOverride" type="number" min="0" step="1" placeholder="leave blank" />
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid two">
+        <div class="script-box">
+          <h3>Auto Results</h3>
+          <p><strong>PITI (monthly):</strong> <span id="outPITI">$0</span></p>
+          <p><strong>Closing costs (auto):</strong> <span id="outClose">$0</span></p>
+          <p><strong>Holding costs (auto):</strong> <span id="outHold">$0</span></p>
+          <p><strong>Total cost load:</strong> <span id="outCostLoad">$0</span></p>
+          <p><strong>All-in basis:</strong> <span id="outAllIn">$0</span></p>
+        </div>
+
+        <div class="script-box">
+          <h3>Seller Walkaway (Net)</h3>
+          <p class="muted">Net = Price − Payoff − Arrears − Liens − Seller credits</p>
+          <p><strong>Estimated net to seller at closing:</strong> <span id="outNet">$0</span></p>
+          <p class="muted">If you fill “Cash override”, that number is shown as net.</p>
+        </div>
+      </div>
+
+      <div class="script-box" id="netTalking"></div>
+    </section>
+
+    <!-- OBJECTIONS -->
+    <section class="card">
+      <h2>Pivots (Dropdown → Script)</h2>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Primary objection</span>
+          <select id="objectionSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Structure to propose</span>
+          <select id="structureSelect"></select>
+        </label>
+      </div>
+
+      <div class="script-box" id="objectionScript"></div>
+    </section>
+
+    <!-- STRUCTURE ENGINE -->
+    <section class="card">
+      <h2>Structure Talking Points + Terms (Auto)</h2>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Cash now (to seller)</span>
+          <input id="cashNow" type="number" min="0" step="1" value="0" />
+        </label>
+
+        <label class="field">
+          <span>Annual interest rate</span>
+          <input id="rate" type="number" min="0" step="0.01" value="5.75" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Amortization term (months)</span>
+          <input id="amortMonths" type="number" min="1" step="1" value="360" />
+        </label>
+
+        <label class="field">
+          <span>Balloon months</span>
+          <input id="balloonMonths" type="number" min="1" step="1" value="60" />
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Choose how you want to drive the math</h3>
+      <div class="grid two">
+        <label class="field">
+          <span>Mode</span>
+          <select id="mode">
+            <option value="note">I know the Note Amount (principal)</option>
+            <option value="payment" selected>I know the Monthly P&amp;I payment</option>
+            <option value="cap">Use my max monthly P&amp;I (cap)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Max monthly P&amp;I (cap)</span>
+          <input id="piCap" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Note Amount (principal)</span>
+          <input id="note" type="number" min="0" step="1" placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Monthly P&amp;I payment</span>
+          <input id="piPayment" type="number" min="0" step="1" placeholder="0" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Balloon payoff (remaining balance at balloon month)</span>
+          <input id="balloonPayoff" type="number" min="0" step="1" placeholder="0" readonly />
+        </label>
+
+        <label class="field">
+          <span>Total seller price (cash now + note)</span>
+          <input id="totalToSeller" type="number" min="0" step="1" placeholder="0" readonly />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Payment servicing?</span>
+          <select id="servicing">
+            <option>Yes (3rd party)</option>
+            <option>No (direct)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Seller protections (editable)</span>
+          <input id="protections" type="text" value="Title company closing + clear written terms + third-party servicing + documented records." />
+        </label>
+      </div>
+
+      <div class="script-box" id="structureScript"></div>
+    </section>
+
+    <footer class="footer muted">
+      <span id="buildStamp">Build: (loading...)</span>
+    </footer>
+  </main>
+
+  <script defer src="script.js?v=1"></script>
+  
+</body>
+</html>
